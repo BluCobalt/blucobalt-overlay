@@ -139,7 +139,7 @@ CRATES="
 	zruntime@0.2.3
 "
 
-RUST_MIN_VER="1.89"
+RUST_MIN_VER="1.89.0"
 
 inherit cargo optfeature
 

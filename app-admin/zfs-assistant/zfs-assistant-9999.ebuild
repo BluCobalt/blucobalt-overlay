@@ -8,12 +8,11 @@ inherit cmake git-r3
 DESCRIPTION="ZFS Assistant desktop application and tray"
 HOMEPAGE="https://zfsassistant.org/ https://gitlab.com/zfs-assistant/zfs-assistant"
 EGIT_REPO_URI="https://gitlab.com/zfs-assistant/zfs-assistant.git"
-S="${WORKDIR}/zfs-assistant-${PV}"
+S="${WORKDIR}/${P}"
 CMAKE_USE_DIR="${S}/gui"
 
 LICENSE="GPL-3+"
 SLOT="0"
-KEYWORDS="~amd64"
 PROPERTIES="live"
 
 DEPEND="

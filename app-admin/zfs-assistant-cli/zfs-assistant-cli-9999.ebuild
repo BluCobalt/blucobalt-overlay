@@ -3,7 +3,7 @@
 
 EAPI=8
 
-RUST_MIN_VER="1.89"
+RUST_MIN_VER="1.89.0"
 
 inherit cargo git-r3 optfeature
 
@@ -11,13 +11,12 @@ DESCRIPTION="ZFS Assistant helper and command line tool"
 HOMEPAGE="https://zfsassistant.org/ https://gitlab.com/zfs-assistant/zfs-assistant"
 IUSE+=" test"
 EGIT_REPO_URI="https://gitlab.com/zfs-assistant/zfs-assistant.git"
-S="${WORKDIR}/zfs-assistant-${PV}"
+S="${WORKDIR}/${P}"
 
 LICENSE="GPL-3+"
 # Dependent crate licenses
 LICENSE+=" Apache-2.0 MIT Unicode-3.0 ZLIB"
 SLOT="0"
-KEYWORDS="~amd64"
 PROPERTIES="live"
 RESTRICT="!test? ( test )"
 
