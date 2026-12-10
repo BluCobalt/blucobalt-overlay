@@ -3,7 +3,7 @@
 
 EAPI=8
 
-inherit cmake git-r3
+inherit cmake git-r3 xdg-utils
 
 DESCRIPTION="ZFS Assistant desktop application and tray"
 HOMEPAGE="https://zfsassistant.org/ https://gitlab.com/zfs-assistant/zfs-assistant"
@@ -44,4 +44,14 @@ src_install() {
 	cmake_src_install
 
 	dodoc "${S}/LICENSE"
+}
+
+pkg_postinst() {
+	xdg_desktop_database_update
+	xdg_icon_cache_update
+}
+
+pkg_postrm() {
+	xdg_desktop_database_update
+	xdg_icon_cache_update
 }
