@@ -1,0 +1,48 @@
+# Copyright 2026 Gentoo Authors
+# Distributed under the terms of the GNU General Public License v2
+
+EAPI=8
+
+inherit cmake git-r3
+
+DESCRIPTION="ZFS Assistant desktop application and tray"
+HOMEPAGE="https://zfsassistant.org/ https://gitlab.com/zfs-assistant/zfs-assistant"
+EGIT_REPO_URI="https://gitlab.com/zfs-assistant/zfs-assistant.git"
+S="${WORKDIR}/zfs-assistant-${PV}"
+CMAKE_USE_DIR="${S}/gui"
+
+LICENSE="GPL-3+"
+SLOT="0"
+KEYWORDS="~amd64"
+PROPERTIES="live"
+
+DEPEND="
+	>=dev-qt/qtbase-6.4:6[dbus,widgets]
+	>=dev-qt/qtsvg-6.4:6
+	sys-apps/dbus
+"
+RDEPEND="
+	~app-admin/zfs-assistant-cli-${PV}
+	>=dev-qt/qtbase-6.4:6[dbus,widgets]
+	>=dev-qt/qtsvg-6.4:6
+	sys-apps/dbus
+"
+BDEPEND="
+	>=dev-build/cmake-3.22
+	>=dev-qt/qttools-6.4:6[linguist]
+	virtual/pkgconfig
+"
+
+src_configure() {
+	local mycmakeargs=(
+		-DZFSA_BUILD_TESTS=OFF
+	)
+
+	cmake_src_configure
+}
+
+src_install() {
+	cmake_src_install
+
+	dodoc "${S}/LICENSE"
+}
